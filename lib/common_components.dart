@@ -11,7 +11,10 @@ Widget buildTextField(String hint, {bool isPassword = false}) {
       fillColor: const Color(0xFF1C1C1C),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide.none,
+        borderSide: BorderSide(
+      color: Colors.white.withOpacity(0.05),
+      width: 1,
+    ),
       ),
     ),
   );
