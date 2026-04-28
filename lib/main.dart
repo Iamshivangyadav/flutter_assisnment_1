@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_assisnment/login_screen.dart';
+import 'package:flutter_assisnment/sign_up_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -14,7 +15,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData.dark().copyWith(
         scaffoldBackgroundColor: Colors.black,
       ),
-      home: const LoginScreen(),
+      home: const SignupScreen(),
     );
   }
 }
