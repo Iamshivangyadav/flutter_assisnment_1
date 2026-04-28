@@ -1,3 +1,4 @@
+import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -44,6 +45,45 @@ class SignupScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              _stepBar(true),
+                              const SizedBox(width: 8),
+                              _stepBar(true),
+                              const SizedBox(width: 8),
+                              _stepBar(false),
+                            ],
+                          ),
+
+                          const SizedBox(height: 20),
+
+                          Center(
+                            child: DottedBorder(
+                              borderType: BorderType.Circle,
+                              color: Colors.amber,
+                              strokeWidth: 2,
+                              dashPattern: const [6, 4],
+                              child: Container(
+                                height: 90,
+                                width: 90,
+                                decoration: const BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: Color(0xFF1C1C1C),
+                                ),
+                                child: const Center(
+                                  child: Icon(
+                                    Icons.camera_alt,
+                                    color: Colors.grey,
+                                    size: 30,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+
+                          const SizedBox(height: 20),
 
                           Row(
                             children: [
@@ -169,4 +209,15 @@ class SignupScreen extends StatelessWidget {
         )
     );
   }
+}
+
+Widget _stepBar(bool isActive) {
+  return Container(
+    width: 60,
+    height: 6,
+    decoration: BoxDecoration(
+      color: isActive ? Colors.amber : Colors.grey[800],
+      borderRadius: BorderRadius.circular(10),
+    ),
+  );
 }
